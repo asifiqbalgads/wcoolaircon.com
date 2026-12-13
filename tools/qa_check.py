@@ -45,7 +45,7 @@ class Checker(HTMLParser):
         elif tag == "a" and a.get("href"):
             self.links.append(a["href"])
         elif tag == "img":
-            self.imgs.append([a.get("src"), a.get("alt")])
+            self.imgs.append([a.get("src"), a.get("alt"), a.get("aria-hidden")])
         elif tag == "script" and a.get("type") == "application/ld+json":
             self.jsonld.append("")  # placeholder; content collected via data
         elif tag == "label" and a.get("for"):
@@ -90,8 +90,10 @@ def check() -> int:
             errors.append(f"{rel_path}: missing meta description ({c.meta_desc})")
         if c.canonical != 1 and page.name != "404.html":
             errors.append(f"{rel_path}: missing canonical")
-        for src, alt in c.imgs:
-            if not alt:
+        for img in c.imgs:
+            src, alt, hidden = img[0], img[1], (img[2] if len(img) > 2 else None)
+            # decorative duplicates (aria-hidden) may carry an empty alt
+            if not alt and hidden != "true":
                 errors.append(f"{rel_path}: image without alt: {src}")
         # json-ld validity
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):

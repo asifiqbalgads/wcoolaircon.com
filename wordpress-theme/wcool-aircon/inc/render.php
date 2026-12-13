@@ -259,21 +259,27 @@ function wcool_cta_band( $data, $path ) {
 		$s_target = ( false !== strpos( $s_href, 'wa.me' ) ) ? ' target="_blank" rel="noopener"' : '';
 		$secondary = '<a class="btn btn--ghost-light" href="' . esc_url( $s_href ) . '"' . $s_target . '>' . esc_html( $s_cta ) . '</a>';
 	}
+	// The four-field form sits in this band on every page; pages that already
+	// own a form in their body (contact, booking) or confirmation keep text+buttons.
+	$show_form = ! in_array( $path, array( '/contact-us/', '/booking/', '/thank-you/' ), true );
+	$inner_cls = $show_form ? 'cta-inner' : 'cta-inner cta-inner--solo';
+	$form_html = $show_form ? '<div class="cta-form">' . wcool_enquiry_form( 'Request a quote' ) . '</div>' : '';
 	ob_start();
 	?>
 	<section class="cta-band">
 	  <div class="container">
-		<div class="cta-inner">
-		  <div>
+		<div class="<?php echo esc_attr( $inner_cls ); ?>">
+		  <div class="cta-copy">
 			<p class="eyebrow">Ready when you are</p>
 			<h2>Get your aircon sorted today</h2>
 			<p>Diagnose first, price in writing, GST-inclusive — then we fix the cause. Reply within 1 hour (max), open 24/7 across Singapore.</p>
+			<div class="btn-row">
+			  <a class="btn btn--primary btn--lg" href="<?php echo esc_url( $p_href ); ?>"<?php echo $p_target; // phpcs:ignore ?>><?php echo esc_html( $p_cta ); ?></a>
+			  <?php echo $secondary; // phpcs:ignore ?>
+			  <a class="btn btn--ghost-light btn--lg" href="<?php echo esc_url( WCOOL_WA ); ?>" target="_blank" rel="noopener"><?php echo wcool_icon( 'whatsapp' ); ?> <?php echo esc_html( WCOOL_PHONE ); ?></a>
+			</div>
 		  </div>
-		  <div class="btn-row">
-			<a class="btn btn--primary btn--lg" href="<?php echo esc_url( $p_href ); ?>"<?php echo $p_target; // phpcs:ignore ?>><?php echo esc_html( $p_cta ); ?></a>
-			<?php echo $secondary; // phpcs:ignore ?>
-			<a class="btn btn--ghost-light btn--lg" href="<?php echo esc_url( WCOOL_WA ); ?>" target="_blank" rel="noopener"><?php echo wcool_icon( 'whatsapp' ); ?> <?php echo esc_html( WCOOL_PHONE ); ?></a>
-		  </div>
+		  <?php echo $form_html; // phpcs:ignore ?>
 		</div>
 	  </div>
 	</section>
@@ -624,10 +630,9 @@ function wcool_footer_groups() {
 	return array(
 		'Services'  => array( 'WC-SVC-00', 'WC-SVC-01', 'WC-SVC-02', 'WC-SVC-03', 'WC-SVC-04', 'WC-SVC-15', 'WC-SVC-06', 'WC-SVC-07', 'WC-SVC-10', 'WC-SVC-11', 'WC-SVC-12', 'WC-SVC-08', 'WC-SVC-09', 'WC-SVC-13', 'WC-SVC-14' ),
 		'Solutions' => array( 'WC-RES-01', 'WC-RES-02', 'WC-RES-03', 'WC-COM-01', 'WC-COM-02', 'WC-COM-03', 'WC-COM-04', 'WC-COM-05', 'WC-COM-06' ),
-		'Resources' => array( 'WC-PRC-01', 'WC-PRC-02', 'WC-BLOG-00', 'WC-INFO-03', 'WC-INFO-04', 'WC-INFO-05', 'WC-INFO-06', 'SUP-03' ),
 		'Areas We Serve' => array( 'WC-LOC-01', 'WC-LOC-02', 'WC-LOC-03', 'WC-LOC-04', 'WC-LOC-05', 'WC-LOC-06', 'WC-LOC-07', 'WC-LOC-08', 'WC-LOC-09', 'WC-LOC-10' ),
-		'Company'   => array( 'WC-INFO-01', 'WC-INFO-02', 'WC-INFO-03', 'WC-INFO-04' ),
-		'Legal'     => array( 'SUP-01', 'SUP-02', 'SUP-03' ),
+		'Resources' => array( 'WC-PRC-01', 'WC-PRC-02', 'WC-BLOG-00', 'WC-INFO-03', 'WC-INFO-04', 'WC-INFO-05', 'WC-INFO-06', 'SUP-03' ),
+		'Company'   => array( 'WC-INFO-01', 'WC-INFO-02' ),
 	);
 }
 

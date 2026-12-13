@@ -41,7 +41,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     <div class="header-actions">
       <a class="header-phone" href="tel:<?php echo esc_attr( WCOOL_PHONE_TEL ); ?>"><?php echo wcool_icon( 'phone' ); ?> <?php echo esc_html( WCOOL_PHONE ); ?></a>
       <a class="btn btn--outline" href="<?php echo esc_url( WCOOL_WA ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Chat on WhatsApp', 'wcool-aircon' ); ?>"><?php echo wcool_icon( 'whatsapp' ); ?><span class="sr-only">WhatsApp</span></a>
-      <a class="btn btn--primary" href="<?php echo esc_url( home_url( '/booking/' ) ); ?>"><?php esc_html_e( 'Book Now', 'wcool-aircon' ); ?></a>
+      <a class="btn btn--primary header-book" href="<?php echo esc_url( home_url( '/booking/' ) ); ?>"><?php esc_html_e( 'Book Now', 'wcool-aircon' ); ?></a>
+      <a class="btn btn--primary header-call" href="tel:<?php echo esc_attr( WCOOL_PHONE_TEL ); ?>"><?php echo wcool_icon( 'phone' ); ?> <?php esc_html_e( 'Call Now', 'wcool-aircon' ); ?></a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="<?php esc_attr_e( 'Toggle navigation', 'wcool-aircon' ); ?>">
         <?php echo wcool_icon( 'menu' ); ?>
       </button>

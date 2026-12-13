@@ -1,7 +1,7 @@
 <?php
 /**
- * Global footer — mirrors the static site footer 1:1 (NAP block, six link
- * columns, GST note, legal row).
+ * Global footer — mirrors the static site footer 1:1 (NAP block, five compact
+ * link columns, GST note, legal row).
  *
  * @package Wcool_Aircon
  */
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <a class="brand brand--footer brand-chip" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'W COOL AIRCON — home', 'wcool-aircon' ); ?>">
           <img src="<?php echo esc_url( WCOOL_URI . '/assets/images/logo.png' ); ?>" width="960" height="336" alt="<?php esc_attr_e( 'W COOL AIRCON logo', 'wcool-aircon' ); ?>">
         </a>
-        <p><?php esc_html_e( 'Professional aircon installation, servicing, repair & maintenance in Singapore — transparent GST-inclusive pricing, honest diagnosis and island-wide coverage.', 'wcool-aircon' ); ?></p>
+        <p><?php esc_html_e( 'Aircon installation, servicing & repair island-wide — GST-inclusive pricing, written scope before work.', 'wcool-aircon' ); ?></p>
         <div class="btn-row">
           <a class="btn btn--primary" href="<?php echo esc_url( home_url( '/booking/' ) ); ?>"><?php esc_html_e( 'Book Now', 'wcool-aircon' ); ?></a>
           <a class="btn btn--ghost-light" href="<?php echo esc_url( WCOOL_WA ); ?>" target="_blank" rel="noopener"><?php echo wcool_icon( 'whatsapp' ); ?> WhatsApp</a>
@@ -26,27 +26,14 @@ if ( ! defined( 'ABSPATH' ) ) {
       <?php foreach ( wcool_footer_groups() as $title => $ids ) : ?>
       <div class="footer-col">
         <h4><?php echo esc_html( $title ); ?></h4>
-        <?php if ( 'Legal' === $title && has_nav_menu( 'footer' ) ) : ?>
-          <?php
-          wp_nav_menu(
-            array(
-              'theme_location' => 'footer',
-              'container'      => false,
-              'items_wrap'     => '<ul>%3$s</ul>',
-              'depth'          => 1,
-            )
-          );
-          ?>
-        <?php else : ?>
-          <ul>
-            <?php foreach ( $ids as $pid ) : ?>
-              <?php $link = wcool_by_id( $pid ); ?>
-              <?php if ( $link ) : ?>
-              <li><a href="<?php echo esc_url( wcool_url( $link['path'] ) ); ?>"><?php echo esc_html( $link['label'] ); ?></a></li>
-              <?php endif; ?>
-            <?php endforeach; ?>
-          </ul>
-        <?php endif; ?>
+        <ul<?php echo 'Company' !== $title ? ' class="link-columns-2"' : ''; // phpcs:ignore ?>>
+          <?php foreach ( $ids as $pid ) : ?>
+            <?php $link = wcool_by_id( $pid ); ?>
+            <?php if ( $link ) : ?>
+            <li><a href="<?php echo esc_url( wcool_url( $link['path'] ) ); ?>"><?php echo esc_html( $link['label'] ); ?></a></li>
+            <?php endif; ?>
+          <?php endforeach; ?>
+        </ul>
       </div>
       <?php endforeach; ?>
     </div>

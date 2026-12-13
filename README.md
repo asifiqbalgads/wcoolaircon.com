@@ -45,7 +45,7 @@ python3 tools/build_wp_theme.py   # CSV → theme data + assets + screenshot + Z
 │       ├── js/main.js             #    nav, dropdowns, reveal, forms
 │       ├── js/config.js           #    FORM_ENDPOINT configuration
 │       ├── fonts/                 #    self-hosted WOFF2 (Manrope + Inter)
-│       └── images/                #    logo, favicon, photography
+│       └── images/                #    logo, favicon, photography, brand logos/
 │
 ├── wordpress-theme/wcool-aircon/  # ← hand-coded WordPress theme
 │   ├── style.css                  #    theme identity (design CSS enqueued separately)
@@ -62,6 +62,15 @@ python3 tools/build_wp_theme.py   # CSV → theme data + assets + screenshot + Z
 ├── .github/workflows/deploy-pages.yml
 ├── README.md · QA_REPORT.md
 ```
+
+---
+
+### 2.1 Page furniture (every page)
+
+- **Header** — sticky; desktop mega-menu with nav items optically centred against the Book Now / phone buttons; on ≤960 px the header swaps Book Now for a **Call Now** button (Book Now stays in the mobile menu).
+- **CTA band above the footer** — “Ready when you are / Get your aircon sorted today” carries the **strict 4-field form** on every page (contact, booking and thank-you keep their own body form / text-only band).
+- **Footer** — condensed: brand + 5 link columns (Services / Solutions / Areas / Resources / Company), multi-column lists, legal links in the base bar.
+- **Homepage marquee** — slim running slider of the original brand logos.
 
 ---
 
@@ -174,6 +183,7 @@ python3 -m http.server 8000 --directory docs
 | Fonts | Manrope 400–800 + Inter 400–700, **self-hosted WOFF2** (from Fontsource), preloaded, `font-display: swap` |
 | Photography | 6 generated illustrative images (technician, diagnosis, chemical wash, installation, office, HDB living room) — **not presented as customer projects**; replace with real job photos when supplied (`docs/assets/images/`) |
 | Icons | Inline SVG set (Lucide-style strokes), consistent 2 px weight — no emoji |
+| Brand logos | `docs/assets/images/brands/` — 6 original transparent SVGs (Daikin official artwork, Mitsubishi/Toshiba/Panasonic/Fujitsu official marks in brand colours, Midea official symbol) rendered as a slim running marquee on the homepage |
 
 **Configuration points**
 
@@ -189,7 +199,7 @@ python3 -m http.server 8000 --directory docs
 python3 tools/qa_check.py   # 57 files: 0 errors
 ```
 
-Checks: exactly one `<h1>` per page, unique `<title>` + meta description + canonical, valid JSON-LD, image `alt` coverage, internal/asset link resolution, 4-field form rule (no banned fields), noindex rules for `/404/` + `/thank-you/`, sitemap coverage.
+Checks: exactly one `<h1>` per page, unique `<title>` + meta description + canonical, valid JSON-LD, image `alt` coverage (decorative `aria-hidden` images exempt), internal/asset link resolution, 4-field form rule (no banned fields), noindex rules for `/404/` + `/thank-you/`, sitemap coverage.
 
 See [`QA_REPORT.md`](QA_REPORT.md) for the full report, status breakdown and pending client confirmations.
 

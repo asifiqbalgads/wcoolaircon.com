@@ -157,3 +157,21 @@ Implemented mobile-first with fluid `clamp()` type and these breakpoints: **560 
 - [x] README (structure, deployment, installation, template mapping, Rank Math, assets, config, limitations, pending confirmations)
 - [x] This QA report
 - [x] Build tooling (`tools/`) + CI workflow (`.github/workflows/deploy-pages.yml`)
+
+
+---
+
+## 9. Revision pass — client feedback round 1
+
+Re-verified after the pass: static QA **0 errors / 0 warnings / 22 pending links** (the 22 workbook posts), HTML tag balance clean on all 57 files, all PHP files parse, WP data round-trip **0 diffs**, content coverage ≥ 95 % on every page.
+
+| Feedback | Fix shipped |
+|---|---|
+| Headings too small — looked like body text | Type scale raised across mobile **and** desktop: H1 40→68 px (weight 800), H2 32→50, H3 26→36, H4 21→27; article H2 28→40, H3 22→28 |
+| Mobile hero messy, photo on top of everything | Removed `.hero-media { order: -1 }` — H1/lead now lead the section and the photo follows; second float card hidden ≤560 px |
+| Homepage too generic | Cyan glow + dual hero float cards (“Reply within 1 hour”, “All brands serviced”), trust items restyled as pill cards, larger price amounts |
+| Brand logos as a slim running slider | `docs/assets/images/brands/` — 6 **original transparent SVGs** (Daikin official artwork, Mitsubishi/Toshiba/Panasonic/Fujitsu official marks in brand colours, Midea official symbol); CSS marquee, pauses on hover, static under `prefers-reduced-motion` |
+| Lead form on every page, above the footer | CTA band embeds the strict 4-field form on 53 pages; contact/booking (own body form) + thank-you keep text+buttons → **55 pages carry exactly one form**, no duplicate IDs |
+| Footer too long | 7→6 columns (Legal column dropped — those links live in the base bar), Services/Solutions/Areas/Resources lists now two-column, Company deduplicated, brand copy shortened, padding tightened |
+| Mobile header: Book Now → Call Now | `.header-call` (phone icon + “Call Now”) shown ≤960 px; Book Now moved into the mobile menu |
+| Desktop menus off the header centre line | Nav links, phone link and header buttons normalised to a common 44 px height with `line-height: 1` and centred alignment |

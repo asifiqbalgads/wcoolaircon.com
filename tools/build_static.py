@@ -705,7 +705,8 @@ def header(pages: list[dict], cur: str) -> str:
     <div class="header-actions">
       <a class="header-phone" href="tel:{BIZ['phone_tel']}">{icon('phone')} {BIZ['phone']}</a>
       <a class="btn btn--outline" href="{BIZ['wa']}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{icon('whatsapp')}<span class="sr-only">WhatsApp</span></a>
-      <a class="btn btn--primary" href="{rel('/booking/', cur)}">Book Now</a>
+      <a class="btn btn--primary header-book" href="{rel('/booking/', cur)}">Book Now</a>
+      <a class="btn btn--primary header-call" href="tel:{BIZ['phone_tel']}">{icon('phone')} Call Now</a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation">
         {icon('menu', 'icon-open')}{icon('close', 'icon-close')}
       </button>
@@ -720,7 +721,8 @@ def footer(pages: list[dict], cur: str) -> str:
     idx = {p["Page_ID"]: p for p in pages}
     g = nav_groups()
 
-    def col(title: str, pids_or_paths: list, heading_id: str = "") -> str:
+    def col(title: str, pids_or_paths: list, heading_id: str = "",
+            link_cols: bool = False) -> str:
         items = []
         for entry in pids_or_paths:
             if isinstance(entry, tuple):
@@ -730,13 +732,14 @@ def footer(pages: list[dict], cur: str) -> str:
                 label, path = p["Page_Name"], p["_path"]
             items.append(f'<li><a href="{rel(path, cur)}">{html.escape(label)}</a></li>')
         hid = f' id="{heading_id}"' if heading_id else ""
-        return f'<div class="footer-col"><h4{hid}>{title}</h4><ul>{"".join(items)}</ul></div>'
+        ucls = ' class="link-columns-2"' if link_cols else ""
+        return f'<div class="footer-col"><h4{hid}>{title}</h4><ul{ucls}>{"".join(items)}</ul></div>'
 
     brand_col = f"""<div class="footer-col footer-brand">
       <a class="brand brand--footer brand-chip" href="{rel('/', cur)}" aria-label="{BIZ['short']} — home">
         <img src="{asset('images/logo.png', cur)}" width="960" height="336" alt="{BIZ['short']} logo">
       </a>
-      <p>Professional aircon installation, servicing, repair &amp; maintenance in Singapore — transparent GST-inclusive pricing, honest diagnosis and island-wide coverage.</p>
+      <p>Aircon installation, servicing &amp; repair island-wide — GST-inclusive pricing, written scope before work.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="{rel('/booking/', cur)}">Book Now</a>
         <a class="btn btn--ghost-light" href="{BIZ['wa']}" target="_blank" rel="noopener">{icon('whatsapp')} WhatsApp</a>
@@ -745,16 +748,15 @@ def footer(pages: list[dict], cur: str) -> str:
 
     resource_ids = ["WC-PRC-01", "WC-PRC-02", "WC-BLOG-00", "WC-INFO-03",
                     "WC-INFO-04", "WC-INFO-05", "WC-INFO-06", "SUP-03"]
-    company_ids = ["WC-INFO-01", "WC-INFO-02", "WC-INFO-03", "WC-INFO-04"]
-    legal_ids = ["SUP-01", "SUP-02", "SUP-03"]
+    # Legal links (privacy/terms/sitemap) live in the footer base bar below.
+    company_ids = ["WC-INFO-01", "WC-INFO-02"]
 
     cols = (
-        col("Services", g["servicing"] + g["repair"] + g["install"])
-        + col("Solutions", g["residential"] + g["commercial"])
-        + col("Resources", resource_ids)
-        + col("Areas We Serve", [p["Page_ID"] for p in locations(pages)])
+        col("Services", g["servicing"] + g["repair"] + g["install"], link_cols=True)
+        + col("Solutions", g["residential"] + g["commercial"], link_cols=True)
+        + col("Areas We Serve", [p["Page_ID"] for p in locations(pages)], link_cols=True)
+        + col("Resources", resource_ids, link_cols=True)
         + col("Company", company_ids)
-        + col("Legal", legal_ids)
     )
 
     return f"""<footer class="site-footer">
@@ -970,22 +972,59 @@ def cta_band(page: dict, first_anchor: str | None = None) -> str:
         s_href, _ = cta_link(s_cta, s_fallback, cur, amap)
         s_target = ' target="_blank" rel="noopener"' if "wa.me" in s_href else ""
         secondary = f'<a class="btn btn--ghost-light" href="{s_href}"{s_target}>{html.escape(s_cta)}</a>'
+    # The 4-field form sits in this band on every page; pages that already own
+    # a form in their body (contact, booking) or confirmation keep text+buttons.
+    show_form = cur not in ("/contact-us/", "/booking/", "/thank-you/")
+    if show_form:
+        inner_cls = "cta-inner"
+        form_html = f'<div class="cta-form">{enquiry_form(cur, "Request a quote")}</div>'
+    else:
+        inner_cls = "cta-inner cta-inner--solo"
+        form_html = ""
     return f"""<section class="cta-band">
   <div class="container">
-    <div class="cta-inner">
-      <div>
+    <div class="{inner_cls}">
+      <div class="cta-copy">
         <p class="eyebrow">Ready when you are</p>
         <h2>Get your aircon sorted today</h2>
         <p>Diagnose first, price in writing, GST-inclusive — then we fix the cause. Reply within 1 hour (max), open 24/7 across Singapore.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--lg" href="{p_href}"{p_target}>{html.escape(p_cta)}</a>
+          {secondary}
+          <a class="btn btn--ghost-light btn--lg" href="{BIZ['wa']}" target="_blank" rel="noopener">{icon('whatsapp')} {BIZ['phone']}</a>
+        </div>
       </div>
-      <div class="btn-row">
-        <a class="btn btn--primary btn--lg" href="{p_href}"{p_target}>{html.escape(p_cta)}</a>
-        {secondary}
-        <a class="btn btn--ghost-light btn--lg" href="{BIZ['wa']}" target="_blank" rel="noopener">{icon('whatsapp')} {BIZ['phone']}</a>
-      </div>
+      {form_html}
     </div>
   </div>
 </section>"""
+
+
+# ------------------------------------------------------- brand marquee -------
+BRAND_LOGOS = [
+    ("daikin", "Daikin", "logo--daikin", 153, 33),
+    ("mitsubishi", "Mitsubishi", "logo--mitsubishi", 25, 22),
+    ("toshiba", "Toshiba", "logo--toshiba", 25, 5),
+    ("panasonic", "Panasonic", "logo--panasonic", 25, 5),
+    ("fujitsu", "Fujitsu", "logo--fujitsu", 25, 19),
+    ("midea", "Midea", "logo--midea", 1402, 1245),
+]
+
+
+def brand_marquee(cur: str) -> str:
+    """Slim running slider of original brand logos (transparent SVG)."""
+    def imgs(dup: bool) -> str:
+        out = []
+        for slug, name, cls, w, h in BRAND_LOGOS:
+            alt = ' alt="" aria-hidden="true"' if dup else f' alt="{name}"'
+            out.append(
+                f'<img class="{cls}" src="{asset(f"images/brands/{slug}.svg", cur)}" '
+                f'width="{w}" height="{h}"{alt} loading="lazy" decoding="async">'
+            )
+        return "".join(out)
+
+    return (f'<div class="brand-marquee" role="group" aria-label="Brands we service and install">'
+            f'<div class="brand-marquee__track">{imgs(False)}{imgs(True)}</div></div>')
 
 
 # ------------------------------------------------------------ home page ------
@@ -1045,10 +1084,6 @@ def home_body(page: dict, pages: list[dict], content_html: str,
         </a>""" for pid, ic, title, desc in serve
     )
 
-    # brands
-    brands = "".join(f"<span>{html.escape(p['Page_Name'].replace(' Aircon Servicing',''))}</span>"
-                     for p in brand_links(pages))
-
     # FAQ from CSV copy
     faq_html = render_faq(faqs, cur) if faqs else ""
 
@@ -1083,14 +1118,16 @@ def home_body(page: dict, pages: list[dict], content_html: str,
           <strong><span class="dot"></span>Reply within 1 hour</strong>
           <span>Written scope before any work · no diagnosis fee · no cancellation fee</span>
         </div>
+        <div class="hero-badge hero-badge--top">
+          <strong><span class="dot"></span>All brands serviced</strong>
+          <span>Daikin · Mitsubishi · Toshiba · Panasonic · Fujitsu · Midea</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="brand-strip" aria-label="Brands we service and install">
-  {brands}
-</div>
+{brand_marquee(cur)}
 
 <section class="section section--light" id="services">
   <div class="container">
