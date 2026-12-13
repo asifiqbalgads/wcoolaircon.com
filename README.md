@@ -67,6 +67,16 @@ python3 tools/build_wp_theme.py   # CSV → theme data + assets + screenshot + Z
 
 ## 3. Static website & GitHub Pages
 
+### 3.0 Preview the static site (design review)
+
+| Where | URL / how |
+|---|---|
+| **Live preview in this Arena session** | The preview panel at the top of this session serves `docs/` directly (port 8000) — click pages, resize, test forms/menus right away |
+| **GitHub Pages (permanent)** | <https://asifiqbalgads.github.io/wcoolaircon.com/> — builds automatically from this branch's `/docs` folder on every push. First build after a push takes ~1–2 minutes |
+
+> The repo root contains two tiny **preview shims** (`index.html`, `404.html`) that only redirect into `/docs/`. They exist so the site works with the repository's current Pages source setting (branch root `/`). If you later switch Pages to *branch → `/docs` folder*, they become inert and can be deleted.
+
+
 The site uses **folder URLs** (`/aircon-servicing-singapore/index.html`) and **relative links**, so it works on any base path.
 
 **Option A — deploy from `/docs` (simplest)**
