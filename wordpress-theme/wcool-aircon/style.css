@@ -1,0 +1,18 @@
+/*
+Theme Name: W COOL AIRCON
+Theme URI: https://wcoolaircon.com
+Author: W COOL AIRCON ENGINEERING PTE. LTD.
+Description: Custom premium theme for W COOL AIRCON ENGINEERING PTE. LTD. (Singapore air conditioning services). Fully hand-coded — no page builder, no Elementor. Design system (Manrope + Inter, brand palette, header/footer, sections) lives in assets/css/main.css and is pixel-matched to the static site in /docs.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: wcool-aircon
+Tags: business, custom-colors, custom-menu, featured-images, translation-ready
+
+W COOL AIRCON is a custom-coded theme. The full visual stylesheet is enqueued from
+assets/css/main.css (see inc/setup.php). This file carries the theme identity only,
+as required by WordPress.
+*/
