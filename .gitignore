@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Node (tooling scratch only)
+node_modules/
+
+# Local scratch
+*.log
